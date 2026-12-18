@@ -37,6 +37,7 @@ export const TEMPLATE_OVERRIDES = {
   '@cucumber/cucumber': {
     tmp: '>=0.2.6',
   },
+  semver: '>=7.8.6',
 } as const
 
 export const getOverridesJson = (): string => {
