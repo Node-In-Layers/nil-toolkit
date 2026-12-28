@@ -1,4 +1,5 @@
 import merge from 'lodash/merge.js'
+import { AuthNamespace } from '@node-in-layers/auth'
 import { ServicesContext } from '@node-in-layers/core'
 import { McpClientNamespace } from '@node-in-layers/mcp-client'
 import { createClient, createConfig } from '{{fullSdkPackageName}}'
@@ -20,6 +21,7 @@ export const create = (context: ServicesContext<SystemConfig>): SdkServices => {
           systemName: context.config.systemName,
           environment: context.config.environment,
           [McpClientNamespace.client]: context.config[McpClientNamespace.client],
+          [AuthNamespace.Client]: context.config[AuthNamespace.Client],
         },
         // Feel free to change this code, if not using OAuth2, or your situation varies.
         context.config.useOAuth2

@@ -3,7 +3,11 @@ import { FeaturesContext, Config, CrossLayerProps } from '@node-in-layers/core'
 import { Namespace } from '../types.js'
 import { PackageServicesLayer } from '../package/types.js'
 import { TemplatingServicesLayer } from '../templating/types.js'
-import { applyTemplates, createValidName } from '../templating/libs.js'
+import {
+  applyTemplates,
+  createValidName,
+  generateSecret,
+} from '../templating/libs.js'
 import {
   buildTemplateVersions,
   COMMON_DEV,
@@ -143,6 +147,18 @@ const addBackendToSystemMarkerIfNeeded = async (
   )
 }
 
+const buildBackendEnvTemplate = (props: {
+  sharedSecret?: string
+  jwtSecret?: string
+}) => {
+  const sharedSecret = props.sharedSecret ?? generateSecret()
+  const jwtSecret = props.jwtSecret ?? generateSecret()
+  return {
+    relativePath: '.env',
+    templatedData: `SHARED_SECRET=${sharedSecret}\nAUTH_JWT_SECRET=${jwtSecret}\n`,
+  }
+}
+
 export const create = (context: BackendCreateContext) => {
   const createBackend = async (
     props: {
@@ -152,6 +168,8 @@ export const create = (context: BackendCreateContext) => {
       rootDirName?: string
       packageType?: any
       new?: boolean
+      sharedSecret?: string
+      jwtSecret?: string
     },
     crossLayerProps?: CrossLayerProps
   ) => {
@@ -239,7 +257,10 @@ export const create = (context: BackendCreateContext) => {
       backendType,
       includeSdkDependency: sdkName !== '.',
     }
-    const appliedTemplates = applyTemplates(templates, data)
+    const appliedTemplates = [
+      ...applyTemplates(templates, data),
+      buildBackendEnvTemplate(props),
+    ]
     log.info('Writing templates')
     context.services[Namespace.templating].writeTemplates(
       {

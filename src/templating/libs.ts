@@ -1,7 +1,13 @@
+import { randomBytes } from 'node:crypto'
 import startCase from 'lodash/startCase.js'
 import camelCase from 'lodash/camelCase.js'
 import hb from 'handlebars'
 import { FinalizedTemplate, TemplatedFile } from './types.js'
+
+const SECRET_BYTE_LENGTH = 32
+
+const generateSecret = (): string =>
+  randomBytes(SECRET_BYTE_LENGTH).toString('hex')
 
 const _getProperty = (key: string, value?: string) => {
   if (!value) {
@@ -65,4 +71,4 @@ const applyTemplates = (
 
 const createValidName = camelCase
 
-export { applyTemplates, createValidName }
+export { applyTemplates, createValidName, generateSecret }

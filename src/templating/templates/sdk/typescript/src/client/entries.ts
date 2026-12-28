@@ -1,4 +1,4 @@
-import { createClient as createMcpClient } from '@node-in-layers/mcp-client'
+import { createClient as createAuthMcpClient } from '@node-in-layers/auth/mcp-client/index.js'
 import { System } from '../system/types.js'
 
-export const createClient = createMcpClient<System['features']>
+export const createClient = createAuthMcpClient<System['features']>

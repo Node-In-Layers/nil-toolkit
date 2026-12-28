@@ -1,3 +1,4 @@
+import type { AuthClientDomainConfig } from '@node-in-layers/auth'
 import { Config, ConfigWith, CoreNamespace } from '@node-in-layers/core'
 import {
   ClientConfigValue,
@@ -17,7 +18,8 @@ export type FrontendClientConfig = Readonly<{
     Readonly<{
       domains?: ClientConfigValue['domains']
     }>
-}>
+}> &
+  AuthClientDomainConfig
 
 /**
  * The configuration that comes directly from the source code. (Much of the config

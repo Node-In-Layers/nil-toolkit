@@ -25,6 +25,8 @@ export type BackendFeatures = Readonly<{
       new?: boolean
       packageType: PackageType
       rootDirName?: string
+      sharedSecret?: string
+      jwtSecret?: string
     }) => Promise<void>
   >
 }>

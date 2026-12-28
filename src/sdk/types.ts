@@ -23,6 +23,7 @@ export type SdkFeatures = Readonly<{
       transport: 'mcp' | 'rest'
       packageType: PackageType
       rootDirName?: string
+      sharedSecret?: string
     }) => Promise<void>
   >
 }>

@@ -1,7 +1,11 @@
 import path from 'node:path'
 import { FeaturesContext, Config, CrossLayerProps } from '@node-in-layers/core'
 import { PackageType, TemplatingServicesLayer } from '../templating/types.js'
-import { applyTemplates, createValidName } from '../templating/libs.js'
+import {
+  applyTemplates,
+  createValidName,
+  generateSecret,
+} from '../templating/libs.js'
 import {
   buildTemplateVersions,
   COMMON_DEV,
@@ -9,6 +13,14 @@ import {
 } from '../templating/dependencyVersions.js'
 import { Namespace } from '../types.js'
 import { SdkServicesLayer } from './types.js'
+
+const buildSdkEnvTemplate = (props: { sharedSecret?: string }) => {
+  const sharedSecret = props.sharedSecret ?? generateSecret()
+  return {
+    relativePath: '.env',
+    templatedData: `SHARED_SECRET=${sharedSecret}\n`,
+  }
+}
 
 export const create = (
   context: FeaturesContext<Config, SdkServicesLayer & TemplatingServicesLayer>
@@ -19,6 +31,7 @@ export const create = (
       transport: 'mcp' | 'rest'
       packageType: PackageType
       rootDirName?: string
+      sharedSecret?: string
     },
     crossLayerProps?: CrossLayerProps
   ) => {
@@ -107,7 +120,10 @@ export const create = (
       fullSdkPackageName,
       transport,
     }
-    const appliedTemplates = applyTemplates(templates, data)
+    const appliedTemplates = [
+      ...applyTemplates(templates, data),
+      buildSdkEnvTemplate(props),
+    ]
     log.info('Writing templates')
     context.services[Namespace.templating].writeTemplates(
       {

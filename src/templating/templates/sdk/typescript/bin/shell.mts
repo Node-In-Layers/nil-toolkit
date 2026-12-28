@@ -5,8 +5,6 @@ import { ArgumentParser } from 'argparse'
 import repl from 'repl'
 import chalk from 'chalk'
 import merge from 'lodash/merge.js'
-import { CoreNamespace, loadSystem, Config } from '@node-in-layers/core'
-import { McpClientNamespace } from '@node-in-layers/mcp-client'
 import { queryBuilder } from 'functional-models'
 import { createClient } from '../src/client/entries.js'
 import { create as createConfig } from '../src/config.js'
@@ -39,20 +37,13 @@ const main = async () => {
   const args = _parseArguments()
   const config = await _loadConfig(args.environment)
   const client = await createClient(config)
-  const system = await loadSystem({ 
-    environment: args.environment,
-    config: merge({}, config, {
-      [CoreNamespace.root]: {
-        domains: config[McpClientNamespace.client].domains,
-      }
-    }) as Config,
-   })
 
   const context = repl.start().context
-  merge(context, system, { client, queryBuilder })
+  const objects = { config, client, features: client, queryBuilder }
+  merge(context, objects)
   console.info(chalk.blue.bold(`Welcome to the shell.`))
   console.info(chalk.blue.bold(`--------------------------------`))
-  const helpFunc = help({ ...system, system, client })
+  const helpFunc = help(objects)
   helpFunc()
   context.help = helpFunc
 }

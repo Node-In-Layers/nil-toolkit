@@ -69,11 +69,14 @@ export const NIL_SDK = [
   '@node-in-layers/core',
   '@node-in-layers/mcp-client',
   '@node-in-layers/rest-client',
+  '@node-in-layers/auth',
+  '@node-in-layers/secrets',
 ] as const
 
 export const NIL_FRONTEND = [
   '@node-in-layers/core',
   '@node-in-layers/mcp-client',
+  '@node-in-layers/auth',
 ] as const
 
 export const COMMON_RUNTIME = [

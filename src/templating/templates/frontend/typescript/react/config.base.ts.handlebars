@@ -1,5 +1,6 @@
 // NOTE: JsonAble stuff ONLY.
 
+import { AuthNamespace } from '@node-in-layers/auth'
 import {
   CoreNamespace,
   LogFormat,
@@ -28,5 +29,8 @@ export default (): LocalConfig => ({
         url: 'http://localhost:3000',
       },
     },
+  },
+  [AuthNamespace.Client]: {
+    baseUrl: 'http://localhost:3000',
   },
 })

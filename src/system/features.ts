@@ -2,7 +2,7 @@ import path from 'node:path'
 import { Config, CrossLayerProps, FeaturesContext } from '@node-in-layers/core'
 import { Namespace } from '../types.js'
 import { PackageFeaturesLayer, PackageServicesLayer } from '../package/types.js'
-import { applyTemplates } from '../templating/libs.js'
+import { applyTemplates, generateSecret } from '../templating/libs.js'
 import { TemplatingServicesLayer, PackageType } from '../templating/types.js'
 import { SdkFeaturesLayer } from '../sdk/types.js'
 import { BackendFeaturesLayer } from '../backend/types.js'
@@ -106,6 +106,9 @@ export const create = (
       crossLayerProps
     )
 
+    // Generate a shared secret so local backend and SDK authenticate out of the gate
+    const sharedSecret = generateSecret()
+
     // Create SDK and API under system directory
     await context.features[Namespace.sdk].createSdk(
       {
@@ -113,6 +116,7 @@ export const create = (
         transport: props.sdkTransport,
         packageType: systemLanguage,
         rootDirName: systemName,
+        sharedSecret,
       },
       crossLayerProps
     )
@@ -124,6 +128,7 @@ export const create = (
         sdkName: props.sdkName,
         packageType: systemLanguage,
         rootDirName: systemName,
+        sharedSecret,
       },
       crossLayerProps
     )

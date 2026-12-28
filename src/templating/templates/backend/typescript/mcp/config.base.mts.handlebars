@@ -5,29 +5,29 @@ import {
 import { DataNamespace, SupportedDatabase } from '@node-in-layers/data'
 import { LogLevelNames } from '@node-in-layers/core'
 import { McpNamespace, McpServerConfig } from '@node-in-layers/mcp-server'
-import { AuthNamespace, AuthConfig, LoginApproachServiceName } from '@node-in-layers/auth'
-import { SecretsNamespace, SecretsConfig } from '@node-in-layers/secrets'
-import { SystemConfig } from './src/types.js'
+import { AuthNamespace, LoginApproachServiceName } from '@node-in-layers/auth'
+import { RawSystemConfig } from './src/types.js'
 import { core as secretsCore, config as secretsConfig } from '@node-in-layers/secrets'
 import { auth as authCore } from '@node-in-layers/auth'
+import * as authApi from '@node-in-layers/auth/api/index.js'
 import * as data from '@node-in-layers/data'
 import * as mcpServer from '@node-in-layers/mcp-server'
 import * as health from './src/health/index.js'
 
-export default async (): Promise<SystemConfig> => {
+export default (): RawSystemConfig => {
   return {
     environment: 'base',
     systemName: '{{backendName}}',
     [CoreNamespace.root]: {
-      // @ts-ignore
-      domains: await Promise.all([
+      domains: [
         secretsCore,
         secretsConfig,
         data,
         mcpServer,
         authCore,
+        authApi,
         health,
-      ]),
+      ],
       layerOrder: ['services', 'features', ['entries', 'mcp']],
       logging: {
         logLevel: LogLevelNames.info,
@@ -50,6 +50,7 @@ export default async (): Promise<SystemConfig> => {
       },
       modelFactory: '@node-in-layers/data',
       modelCruds: true,
+      modelCrudsFactory: authApi.authModelCrudsOverrides(),
     },
     [DataNamespace.root]: {
       databases: {
@@ -77,11 +78,15 @@ export default async (): Promise<SystemConfig> => {
           LoginApproachServiceName.BasicAuthLogin,
           LoginApproachServiceName.ApiKeyAuthLogin,
         ],
+        jwtSecret: {
+          type: 'nil-secret',
+          key: 'AUTH_JWT_SECRET',
+        },
+        jwtIssuer: '{{backendName}}',
+        jwtAudience: '{{backendName}}-clients',
+        jwtExpiresInSeconds: 3600,
         skipAllAuthentication: false,
       }
-    } as AuthConfig[typeof AuthNamespace.Api],
-    [SecretsNamespace.Core]: {
-      // secretServiceFactory, // Replace with a secrets factory if not using json default.
-    } as SecretsConfig,
+    }
   }
 }

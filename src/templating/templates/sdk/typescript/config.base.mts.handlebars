@@ -1,9 +1,10 @@
 // This really is only used for examples, as well as for the shell. (local cli)
+import { AuthNamespace } from '@node-in-layers/auth'
 import { CoreNamespace, LogLevelNames, LogFormat } from '@node-in-layers/core'
 import { McpClientNamespace } from '@node-in-layers/mcp-client'
-import { SdkBasicConfig } from './src/types.js'
+import { RawSdkConfig } from './src/types.js'
 
-export default (): SdkBasicConfig => ({
+export default (): RawSdkConfig => ({
   systemName: '{{sdkName}}',
   environment: 'base',
   [CoreNamespace.root]: {
@@ -25,7 +26,10 @@ export default (): SdkBasicConfig => ({
       connection: {
         type: 'http',
         url: 'http://localhost:3000',
-      }
+      },
     },
+  },
+  [AuthNamespace.Client]: {
+    baseUrl: 'http://localhost:3000',
   },
 })

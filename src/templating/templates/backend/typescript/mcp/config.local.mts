@@ -1,12 +1,14 @@
 import merge from 'lodash/merge.js'
 import cloneDeep from 'lodash/cloneDeep.js'
-import { AuthNamespace } from '@node-in-layers/auth'
+import { AuthNamespace, LoginApproachServiceName } from '@node-in-layers/auth'
 import * as config from './config.base.mjs'
-import { SystemConfig } from './src/types.js'
+import { RawSystemConfig } from './src/types.js'
 
-export default async (): Promise<SystemConfig> => {
-  const instance = await config.default()
+export default async (): RawSystemConfig => {
+  const instance = config.default()
   const cloned = cloneDeep(instance)
+  const existingApproaches =
+    cloned[AuthNamespace.Api]?.authentication?.loginApproaches ?? []
   return merge(cloned, {
     environment: 'local',
     exampleSecret: {
@@ -15,7 +17,18 @@ export default async (): Promise<SystemConfig> => {
     },
     [AuthNamespace.Api]: {
       authentication: {
-        skipAllAuthentication: true,
+        loginApproaches: [
+          LoginApproachServiceName.SharedSecretAuthLogin,
+          ...existingApproaches,
+        ],
+        sharedSecret: {
+          secret: {
+            type: 'nil-secret',
+            key: 'SHARED_SECRET',
+          },
+          autoProvision: true,
+        },
+        skipAllAuthentication: false,
       },
     },
   })
