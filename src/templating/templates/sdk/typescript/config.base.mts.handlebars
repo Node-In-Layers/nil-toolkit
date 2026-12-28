@@ -1,10 +1,9 @@
 // This really is only used for examples, as well as for the shell. (local cli)
-import { SdkBasicConfig } from './src/types.js'
-import { McpClientNamespace } from '@node-in-layers/mcp-client'
 import { CoreNamespace, LogLevelNames, LogFormat } from '@node-in-layers/core'
+import { McpClientNamespace } from '@node-in-layers/mcp-client'
+import { SdkBasicConfig } from './src/types.js'
 
 export default (): SdkBasicConfig => ({
-  name: '{{sdkName}}',
   systemName: '{{sdkName}}',
   environment: 'base',
   [CoreNamespace.root]: {

@@ -1,27 +1,25 @@
-import { Config, XOR } from "@node-in-layers/core"
-import type { OAuth2Config } from 'functional-models-orm-mcp'
-import { McpClientNamespace, HttpConnection, CliConnection } from "@node-in-layers/mcp-client"
+import { ConfigWith, CoreConfig, CoreNamespace } from '@node-in-layers/core'
+import {
+  ClientConfig,
+  ClientConfigValue,
+  McpClientNamespace,
+} from '@node-in-layers/mcp-client'
+
+export type SdkClientConfigValue = Omit<ClientConfigValue, 'domains'> &
+  Readonly<{
+    domains?: ClientConfigValue['domains']
+  }>
 
 export type SdkBasicConfig = Readonly<{
   /**
-   * This is the name of the overarching system that is using this client.
-   * Either a CLI, or a frontend, or a backend.
+   * The name of the overarching system that is using this client.
+   * Either a CLI, a frontend, or a backend.
    */
-  name: string,
-  environment: string,
-  [McpClientNamespace.client]: {
-    isBackend: boolean,
-    mcp: {
-      connection: XOR<HttpConnection, CliConnection>
-    }
-    credentials?: {
-      header?: string
-      key?: string
-      formatter?: (key: string) => string
-    }
-    oauth2?: OAuth2Config
-  }
+  systemName?: string
+  environment: string
+  [CoreNamespace.root]?: Partial<CoreConfig>
+  [McpClientNamespace.client]: SdkClientConfigValue
   // Insert any of your additional configurations here.
 }>
 
-export type SdkConfig = SdkBasicConfig & Config
+export type SdkConfig = ConfigWith<[ClientConfig]>

@@ -23,11 +23,10 @@ export default (): LocalConfig => ({
   useOAuth2: false,
   [McpClientNamespace.client]: {
     mcp: {
-      stateless: true,
       connection: {
         type: 'http',
         url: 'http://localhost:3000',
-      }
-    }
+      },
+    },
   },
 })
