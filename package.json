@@ -1,7 +1,7 @@
 {
   "name": "@node-in-layers/toolkit",
   "type": "module",
-  "version": "1.18.1",
+  "version": "1.18.2",
   "description": "The official toolkit for creating/updating/maintaining Node In Layer based systems.",
   "main": "index.js",
   "bin": {
@@ -16,7 +16,7 @@
     "feature-tests": "./node_modules/.bin/cucumber-js -p default",
     "prettier": "prettier --write .",
     "prettier:check": "prettier -c .",
-    "test": "export TS_NODE_PROJECT='./tsconfig.test.json' && mocha -r tsx ./test/src/*.test.ts ./test/src/**/*.test.ts ./test/src/**/**/*.test.ts",
+    "test": "mocha -r tsx ./test/src/*.test.ts ./test/src/**/*.test.ts ./test/src/**/**/*.test.ts",
     "test:coverage": "c8 --all --reporter cobertura --reporter text --reporter lcov --reporter html npm run test"
   },
   "config": {
@@ -38,13 +38,17 @@
     },
     "mocha": {
       "diff": ">=8.0.3",
-      "serialize-javascript": "$serialize-javascript"
+      "serialize-javascript": "$serialize-javascript",
+      "yargs": "17.7.3"
     },
     "sinon": {
       "diff": ">=8.0.3"
     },
     "@cucumber/cucumber": {
       "tmp": ">=0.2.6"
+    },
+    "@node-in-layers/tasks": {
+      "bullmq": "^6.9.10"
     },
     "semver": ">=7.8.6"
   },
@@ -69,7 +73,7 @@
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^4.7.0",
     "argparse": "^2.0.1",
-    "c8": "^11.0.0",
+    "c8": "^12.0.0",
     "chai": "^4.5.0",
     "chai-as-promised": "^7.1.2",
     "cz-conventional-changelog": "^3.3.0",
@@ -105,7 +109,7 @@
     "@mui/icons-material": "^6.5.0",
     "@mui/material": "^6.5.0",
     "@node-in-layers/auth": "^1.7.0",
-    "@node-in-layers/core": "^1.20.2",
+    "@node-in-layers/core": "^1.20.3",
     "@node-in-layers/data": "^1.6.1",
     "@node-in-layers/mcp-client": "^1.9.1",
     "@node-in-layers/mcp-server": "^2.7.1",
@@ -119,7 +123,7 @@
     "express": "^5.3.0",
     "functional-models": "^3.12.4",
     "functional-models-orm-mcp": "^3.8.0",
-    "glob": "^15.0.8",
+    "glob": "^15.0.20",
     "handlebars": "^4.7.10",
     "lodash": "^4.18.1",
     "react": "^19.3.1",
