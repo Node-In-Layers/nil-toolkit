@@ -1,5 +1,8 @@
 # Node In Layers Toolkit
 
+![Unit Tests](https://github.com/Node-In-Layers/nil-toolkit/actions/workflows/ut.yml/badge.svg?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/Node-In-Layers/nil-toolkit/badge.svg?branch=main)](https://coveralls.io/github/Node-In-Layers/nil-toolkit?branch=main)
+
 <img src="./public/nil.png" width="160" height="150" />
 
 The official tool suite for working with Node In Layers systems.
